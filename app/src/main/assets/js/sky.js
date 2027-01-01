@@ -52,8 +52,8 @@ function fitCanvas(canvasId, boxId, maxDots) {
 function sizeSky() {
   if (skyHiOn) { skyHi(true); return; }
   if (VL.size()) return;
-  var m = fitCanvas("skyCanvas", "weather", 190000);
-  if (m) setSkySize(m.w, m.h, 1, 0.63);
+  var m = fitCanvas("skyCanvas", "weather", 190000), d = m && Math.min(m.cssW * (window.devicePixelRatio || 1) / m.w, 1.9);
+  if (m) setSkySize(m.w, m.h, Math.max(1, d), 0.63);
 }
 /* Full-screen sky (Video screen, screensaver): drawn at the screen's own sharpness, same shapes and sizes */
 function skyHi(on) {
@@ -119,7 +119,7 @@ function drawCloud(ctx, c, col, alpha) {
   }
 }
 function drawSky(now, dt) {
-  if (VL.paint(now, dt)) return;
+  if (VL.paint(now, dt) || S.scene === "plain" && OPEN.paint(now, dt)) return;
   var ctx = sky.ctx, kind = sky.kind, i;
   if (!SKY_DAY[kind]) kind = "cloud";
   var c = skyClock(now), coverPct = (sky.cover === null || sky.cover === undefined) ? SKY_COVER[kind] : sky.cover;

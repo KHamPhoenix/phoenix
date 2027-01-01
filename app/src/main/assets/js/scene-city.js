@@ -29,7 +29,7 @@ var CITY = (function () {
   (function () { var c = canvas(96, 96), g = c.getContext("2d"), d; g.drawImage(glow(255, 240, 205), 16, 16, 64, 64); g.globalCompositeOperation = "lighter"; [[48, 2], [2, 48]].forEach(function (s) { g.save(); g.translate(48, 48); g.scale(s[0] / 48, s[1] / 48); d = g.createRadialGradient(0, 0, 0, 0, 0, 48); d.addColorStop(0, "rgba(255,240,200,.85)"); d.addColorStop(1, "rgba(255,235,190,0)"); g.fillStyle = d; g.fillRect(-48, -48, 96, 96); g.restore(); }); cell("star", c); })();
   /* ---- the picture for the season and the day: put together once, then kept ---- */
   var OCC = { christmas: "xmas", halloween: "halloween", easter: "easter", birthday: "birthday", bonfire: "bonfire", newyear: "newyear" };
-  function season(now) { if (sky.kind === "snow") return "snow"; var d = new Date(now), m = d.getMonth() + d.getDate() / 31; return m < 2.35 || m >= 10.9 ? "winter" : m < 4.7 ? "spring" : m < 8.75 ? "summer" : "autumn"; }
+  function season(now) { if (sky.kind === "snow") return "snow"; var d = new Date(now), m = sceneMonth(d); return m < 2.35 || m >= 10.9 ? "winter" : m < 4.7 ? "spring" : m < 8.75 ? "summer" : "autumn"; }
   function load(se, oc) {
     var want = se + "/" + oc; if (st.want === want) return; st.want = want;
     var day = se === "snow" ? "snow" : "d", ks = [day, "n", "front", "still", "pier", "cars", "fog", "boat", "boatn", "cloud1", "cloud2", "cloud3"], ds = null, ns = null, od = null;

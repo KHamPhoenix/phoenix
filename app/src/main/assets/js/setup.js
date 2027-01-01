@@ -26,8 +26,8 @@ var PAGES = {
   },
   apps: function () { loadApps(); return "<p>Tap the ones you want. You can change these at any time under All apps.</p><div id=suApps class=grid>" + appButtons(true) + "</div>"; },
   scene: function () {
-    return "<p>Follows the real sun, moon, weather and seasons where you are.</p><div class=scenes>" + [["valley", "Valley"], ["city", "City"], ["plain", "Plain"]].map(function (s) {
-      return '<button data-scene="' + s[0] + '" class="' + (S.scene === s[0] ? "pinned" : "") + '"><img alt="" src="scenes/' + s[0] + '.webp"><b>' + s[1] + "</b></button>"; }).join("") + "</div>" + (at.all ? "" : spreadPicker()) + boxPicker();
+    return "<p>Follows the real sun, moon, weather and seasons where you are.</p><div class=scenes>" + [["valley", "Valley"], ["city", "City"], ["coast", "Village"], ["plain", "Plain"]].map(function (s) {
+      return '<button data-scene="' + s[0] + '" class="' + (S.scene === s[0] ? "pinned" : "") + '"><img alt="" src="scenes/' + s[0] + '.webp"><b>' + s[1] + "</b></button>"; }).join("") + "</div>" + (at.all ? "" : spreadPicker()) + boxPicker() + soundPicker();
   },
   calstyle: calStylePage,
   saver: saverPage,
@@ -109,6 +109,8 @@ function wireSetup() {
     if (at.step === "jukebox") { if (e.target.closest("#jbOn")) { if (Native) Native.stickTurn(!stick.on); else toast("The Jukebox only works on the device"); } return; }
     var b = e.target.closest("button"), v; if (!b) return;
     if (lookTap(b)) return;
+    if (b.dataset.snd) { SND.set(+b.dataset.snd); paintSetup(); return; }
+    if (b.dataset.sndat) { S.soundHome = b.dataset.sndat === "1"; save(); paintSetup(); return; }
     if (b.id === "suFind") findTown();
     else if (b.hasAttribute("data-set")) { S[b.getAttribute("data-set")] = b.getAttribute("data-v") === "true"; save(); paintSetup(); }
     else if (b.hasAttribute("data-uncal")) { S.calendars.splice(+b.getAttribute("data-uncal"), 1); calData = []; calState = []; save(); loadCalendars(); paintSetup(); }

@@ -8,7 +8,7 @@ function tick() {
 /* After a few quiet minutes: a big clock over the living sky, dimmed at night. */
 /* Something is going on, so the screensaver waits: music of any kind, a timer, or another app or website on the screen. */
 function inUse() {
-  return radio.on || jb.active && (!jbAudio.paused || !!jb.waiting) || tm.running || tm.ringing || arr.on || !!Native && (!Native.inFront() || !!Native.soundOn && Native.soundOn());
+  return radio.on || jb.active && (!jbAudio.paused || !!jb.waiting) || tm.running || tm.ringing || arr.on || !!Native && (!Native.inFront() || !SND.ours() && !!Native.soundOn && Native.soundOn());
 }
 function enterStandby(scene) {
   arrEnd(); closeScreens(); standby.on = true; saverStart(scene); $("standby").appendChild($("skyCanvas")); $("standby").classList.add("on"); skyHi(true); $("skyCanvas").style.cssText = ""; dim();

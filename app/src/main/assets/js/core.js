@@ -12,7 +12,8 @@ var DEFAULTS = {
   groups: {},             // changes to what shows under Music, Video and Games
   stations: [], station: 0,
   occasionsOff: [],
-  scene: "valley",        // valley, city or plain
+  scene: "valley",        // valley, city, coast or plain
+  sceneSound: 0, soundHome: true,   // its sounds: off, quiet, medium or louder, and whether on the home screen as well as the screensaver
   spread: "whole",        // how much the scene fills: whole, wide or box
   boxes: "side",          // the weather and calendar boxes: side leaves the picture clear on the right, full goes right across
   news: [], newsOwn: [], newsMove: "scroll",
