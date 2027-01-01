@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.jks
+*.keystore
+.idea/
+never-touch.txt
+setup-log.txt
+platform-tools/
