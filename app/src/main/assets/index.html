@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="jukebox.css">
+<link rel="stylesheet" href="food.css">
+<link rel="stylesheet" href="arrange.css">
+</head>
+<body>
+<div id="stage">
+  <div id="scene"></div>
+  <header><div id="clock"></div><div id="date"></div><nav><button id="timerChip" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.6M9.5 2.5h5M19 6l1.6-1.6"/></svg><span id="timerChipText">Timer</span></button><button id="settingsBtn" class="pill">Settings</button></nav></header>
+  <main>
+    <section id="weather" class="panel"><canvas id="skyCanvas"></canvas><div id="wxText"><h2 id="place"></h2><div id="wxNow"><span id="temp"></span><span id="wxIcon"></span></div><div id="cond"></div><div id="days"></div></div></section>
+    <section id="calendar" class="panel"><h2>Coming up</h2><div id="greeting"></div><div id="events"></div><div id="calNote"></div></section>
+  </main>
+  <div id="tiles"></div>
+  <div id="arBar" role="toolbar" aria-label="Arrange the home screen"></div>
+  <footer id="bar" class="panel"><span id="npIcon"></span><div><b id="npName"></b><span id="npState"></span></div><button id="prev" class="skip" aria-label="Previous station"></button><button id="play" class="round"></button><button id="next" class="skip" aria-label="Next station"></button></footer>
+  <button id="news" aria-label="News headlines"><span id="nwRun"></span></button>
+
+  <div id="forecast" class="screen"><h1>The next 14 days</h1><button class="x" data-close>Close</button><div id="fcGrid"></div></div>
+  <div id="month" class="screen"><h1 id="mTitle"></h1><div class="tools"><button id="mPrev" class="pill">Previous</button><button id="mNext" class="pill">Next</button></div><button class="x" data-close>Close</button><div id="mWrap"><div id="mGrid"></div><div id="mDay"></div></div></div>
+  <div id="radio" class="screen">
+  <div id="rdHead"><h1>Radio</h1><div id="rdBtns"><button class="rdPill" id="rdAddBtn"></button><button class="rdPill" id="rdEdit"></button><button class="line" data-close>Close</button></div></div>
+  <div id="rdBody">
+    <div id="rdLeft">
+      <canvas id="rdSky" width="392" height="660" aria-hidden="true"></canvas>
+      <svg id="tower" viewBox="0 0 320 300" aria-hidden="true">
+        <path class="wave w1" d="M184 56A34 34 0 0 1 184 104"></path>
+        <path class="wave w1" d="M136 56A34 34 0 0 0 136 104"></path>
+        <path class="wave w2" d="M201 39A58 58 0 0 1 201 121"></path>
+        <path class="wave w2" d="M119 39A58 58 0 0 0 119 121"></path>
+        <path class="wave w3" d="M218 22A82 82 0 0 1 218 138"></path>
+        <path class="wave w3" d="M102 22A82 82 0 0 0 102 138"></path>
+        <path class="mast" d="M160 92 118 284M160 92 202 284M104 284h112M149 142h22M138 192h44M127 242h66M149 142l33 50M171 142l-33 50M138 192l55 50M182 192l-55 50"></path>
+        <circle class="tip" cx="160" cy="80" r="9"></circle>
+      </svg>
+      <div id="rdName"><span id="rdIcon"></span><span id="rdNameText"></span></div>
+      <div id="rdState"></div>
+      <div id="rdTrack"></div>
+      <div id="rdCtl">
+        <button type="button" class="ctl" id="rdPrev" aria-label="Previous station"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5 9 12l10 7z"></path><path d="M5 5v14"></path></svg></button>
+        <button type="button" class="ctl" id="rdPlay" aria-label="Play or pause radio"><svg aria-hidden="true" viewBox="0 0 24 24" id="rdPlayIcon"><path d="m8 5 11 7-11 7z"></path></svg></button>
+        <button type="button" class="ctl" id="rdNext" aria-label="Next station"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z"></path><path d="M19 5v14"></path></svg></button>
+      </div>
+    </div>
+    <div id="rdList"></div>
+  </div>
+  <div id="rdAdd">
+    <div id="raTop">
+      <input id="raQ" type="search" placeholder="Search for a station by name" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" id="raGo">Search</button>
+      <button type="button" id="raHere" class="act">My country</button>
+    </div>
+    <div id="raMsg"></div>
+    <div id="raList"></div>
+  </div>
+  </div>
+  <div id="timerScreen" class="screen">
+  <div id="tmHead"><div id="tmTitle">Timers</div><div><button class="line" id="tmAll">All timers</button><button class="line" data-close>Close</button></div></div>
+  <div id="tmGrid"></div>
+  <div id="tmFoot">Tap a dial to name it or pick a time.</div>
+  <div id="tmBody">
+    <div id="tmDial">
+      <canvas id="tmCanvas" width="520" height="520" aria-hidden="true"></canvas>
+      <div id="tmTime">5:00</div>
+      <div id="tmSub"></div>
+    </div>
+    <div id="tmSide">
+      <div class="aeLab">What's cooking</div>
+      <div id="tmNames"></div>
+      <div class="aeLab">How long</div>
+      <div id="tmPresets"></div>
+      <div class="aeRow" id="tmAdjust">
+        <button type="button" class="step" data-by="-1" aria-label="One minute less"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
+        <div id="tmOne">1 minute at a time</div>
+        <button type="button" class="step" data-by="1" aria-label="One minute more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </div>
+      <div id="tmButtons">
+        <button type="button" id="tmStart">Start</button>
+        <button type="button" id="tmReset">Reset</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div id="group" class="screen"><h1 id="gpTitle"></h1><div class="tools"><button id="gpEdit" class="pill"></button></div><button class="x" data-close>Close</button><p id="gpNone"></p><div id="gpGrid"></div></div>
+  <div id="appsScreen" class="screen"><h1 id="apTitle"></h1><div class="tools"><button id="apEdit" class="pill"></button></div><button class="x" data-close>Close</button>
+    <div id="apWeb" class="row"><input id="apUrl" placeholder="Add a website, such as youtube.com" autocomplete="off" autocapitalize="off"><input id="apName" placeholder="What to call it" autocomplete="off"><button id="apAdd" class="main">Add</button></div><div id="apStyle" class="pick"></div><div id="apGrid" class="grid scroll"></div></div>
+  <div id="more" class="screen"><h1>Get more apps</h1><button class="x" data-close>Close</button><div class="text">
+    <p>Netflix, catch-up TV and most music services need their own app. Apps are put on from a Windows computer with a USB cable.</p>
+    <ol><li>On the computer, open <b>Phoenix Setup</b>, the same program that put Phoenix on here.</li><li>Here, open Settings, then Debug, and turn on <b>ADB Enabled</b>. It turns itself off whenever this screen restarts.</li><li>Plug in the USB cable, and tap <b>Allow</b> here if it asks.</li><li>Drag the app's file onto the Phoenix Setup window. Its guide says where to find them.</li></ol>
+    <p>The new app turns up here by itself. These already have a moving button waiting: <span id="moList"></span></p>
+    <p>To leave an app, tap Home at the top left. The button is white, so it can be hard to see over a white app.</p></div></div>
+  <div id="look" class="screen"><h1 id="lkTitle"></h1><button id="lkDone" class="x">Done</button>
+    <div id="lkWrap"><div><div id="lkShow"></div><h3>Colour</h3><div id="lkHue"></div><button id="lkOff" class="line">Take off the home screen</button></div><div><h3>Moving picture</h3><div id="lkArt" class="scroll"></div><h3>Icon</h3><div id="lkSym" class="scroll"></div></div></div></div>
+  <div id="jukebox" class="screen">
+    <canvas id="jbBg" width="480" height="270" aria-hidden="true"></canvas>
+    <div class="jbTop">
+      <h1>Jukebox</h1>
+      <input id="jbSearch" type="search" placeholder="Search songs or artists" autocomplete="off">
+      <button type="button" class="x" id="jbClose" data-close>Close</button>
+    </div>
+    <div id="jbMain">
+      <section id="jbNow">
+        <div id="jbDeck">
+          <div id="jbRec"><div id="jbLabel"></div></div>
+          <svg id="jbArm" viewBox="0 0 120 200" aria-hidden="true"><circle cx="96" cy="22" r="17" fill="#CFC8B8" stroke="#6B6456" stroke-width="3"/><path d="M96 22 L92 150 L66 182" fill="none" stroke="#E8E2D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="176" width="26" height="16" rx="3" transform="rotate(-38 65 184)" fill="#3A3A40"/></svg>
+        </div>
+        <div id="jbInfo">
+          <div id="jbTitle">Pick a song</div>
+          <div id="jbArtist">or tap Shuffle for a surprise</div>
+          <div id="jbAlbum"></div>
+          <div id="jbBar"><div id="jbFill"></div></div>
+          <div id="jbTimes"><span id="jbCur">0:00</span><span id="jbDur">0:00</span></div>
+          <div id="jbCtl">
+            <button type="button" id="jbAddNow" aria-label="Add to playlist"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm14-2v-3h2v3h3v2h-3v3h-2v-3h-3v-2z"/></svg></button>
+            <button type="button" id="jbShuf" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 3h5v5l-1.8-1.8-4.4 4.4-1.4-1.4 4.4-4.4zM3 5.4 4.4 4l15.2 15.2-.6.6L20.2 18H21v3h-5l1.8-1.8-4.3-4.3 1.4-1.4 4.3 4.3zm6.3 7.3 1.4 1.4L4.4 20.4 3 19z"/></svg></button>
+            <button type="button" id="jbPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" id="jbPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="jbPlayIcon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button type="button" id="jbNextBtn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg></button>
+          </div>
+          <div id="jbNext"></div>
+        </div>
+      </section>
+      <section id="jbBrowse">
+        <div id="jbTabs">
+          <button type="button" data-v="artists" class="on">Artists</button>
+          <button type="button" data-v="albums">Albums</button>
+          <button type="button" data-v="decades">Styles</button>
+          <button type="button" data-v="lists">Playlists</button>
+          <button type="button" data-v="queue">Up next</button>
+          <div id="jbCrumb"></div>
+        </div>
+        <div id="jbBody"><div id="jbList"></div><div id="jbLetters"></div></div>
+      </section>
+    </div>
+    <div id="jbMenu" role="menu"></div>
+    <div id="jbModal"><div class="box"><h4>Name your playlist</h4><input type="text" maxlength="40" autocomplete="off" placeholder="e.g. Saturday night"><div class="row"><button type="button" data-x="cancel">Cancel</button><button type="button" class="ok" data-x="ok">Save</button></div></div></div>
+  </div>
+  <!-- food -->
+  <div id="food" class="screen">
+    <button class="x" data-close>Close</button>
+    <canvas id="fdBg" aria-hidden="true"></canvas>
+    <div class="fdTop">
+      <h1>Food</h1>
+    </div>
+    <div id="fdApps">
+      <button type="button" class="fa fd" id="fdRecipes" style="--vc:#FB923C"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h11a3 3 0 0 1 3 3V20H7a3 3 0 0 1-3-3z"></path><path d="M18 7.5h2V20h-2"></path><path d="M8 9h6M8 12.5h6M8 16h3.5"></path></svg><b>Recipes</b><small>Search, cook and save your favourites</small></button>
+      <button type="button" class="fa fd" id="fdCalories" style="--vc:#4ADE80"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 0-8-8"></path><path d="M12 13 16.5 8.5"></path><circle cx="12" cy="13" r="1.4"></circle><path d="M4 13h2M12 5v2M20 13h-2"></path></svg><b>Calories</b><small>Daily target, meals and weight</small></button>
+    </div>
+  </div>
+  
+  <div id="recipes" class="screen">
+    <button class="x" data-close>Close</button>
+    <div class="fdTop">
+      <h1 id="rcTitle">Recipes</h1>
+      <div class="grp">
+        <button type="button" class="pill" id="rcSavedBtn">Saved recipes</button>
+        <button type="button" class="pill" id="rcBack">Back to Food</button>
+      </div>
+    </div>
+    <form id="rcSearch" autocomplete="off">
+      <input class="fdIn" id="rcQ" type="search" placeholder="What do you fancy?" enterkeyhint="search">
+      <button type="submit" class="fdBtn">Search</button>
+      <button type="button" class="fdBtn alt" id="rcRandom">Surprise me</button>
+    </form>
+    <div id="rcChips"></div>
+    <div id="rcWhat"></div>
+    <div id="rcList"></div>
+    <button type="button" id="rcMore">Back to top ↑</button>
+    <div id="rcDetail"></div>
+  </div>
+  
+  <div id="calories" class="screen">
+    <button class="x" data-close>Close</button>
+    <div class="fdTop">
+      <h1>Calories</h1>
+      <div class="grp" id="clTabs">
+        <button type="button" class="pill on" data-tab="today">Food diary</button>
+        <button type="button" class="pill" data-tab="weight">Weight</button>
+        <button type="button" class="pill" data-tab="settings">Targets</button>
+        <button type="button" class="pill" id="clBack">Back to Food</button>
+      </div>
+    </div>
+    <div id="clWhoBar"></div>
+    <div id="clBody"></div>
+    <div id="clPop"></div>
+  </div>
+  <!-- /food -->
+  <div id="settings" class="screen"><h1>Settings</h1><button class="x" data-close>Close</button><p id="stNew"></p>
+    <div id="stGrid" class="grid"><button data-step="hello"><b>Your name</b></button><button data-step="place"><b>Town</b></button><button data-step="units"><b>Units and clock</b></button><button data-step="calendar"><b>Calendars</b></button><button data-step="apps"><b>Home screen buttons</b></button><button id="stArrange"><b>Arrange the home screen</b></button><button data-step="calstyle"><b>Calendar style</b></button><button data-step="scene"><b>Background</b></button><button data-step="seasons"><b>Seasonal days</b></button><button data-step="saver"><b>Screensavers</b></button><button data-step="jukebox"><b>Jukebox</b></button><button data-step="food"><b>Recipes and calories</b></button><button data-step="arcade"><b>Arcade</b></button><button data-step="news"><b>News headlines</b></button><button data-step="tidy"><b>Closing apps</b></button><button data-step="home"><b>Home screen on or off</b></button><button data-android="wifi"><b>Wi-Fi</b></button><button data-android="all"><b>Device settings</b></button><button id="stAbout"><b>About and credits</b></button></div></div>
+  <div id="newsScreen" class="screen"><h1>Headlines</h1><div class="tools"><button id="nwPick" class="pill">Choose services</button></div><button class="x" data-close>Close</button><div id="nwList"></div></div>
+  <div id="newApp" class="screen"><h1 id="naTitle"></h1><button class="x" data-close>Later</button><div id="naWhat"></div><div id="naGrid"></div><div id="naMore"></div></div>
+  <div id="about" class="screen"><h1 class="appName"></h1><button class="x" data-close>Close</button><div class="text"><p>Version <span id="ver"></span>. Free, with no adverts, no accounts and no tracking.</p>
+    <p id="abSite"></p>
+    <p id="abSpeed"></p>
+    <p>An independent project for Meta Portal devices. Not connected with, or approved by, Meta.</p>
+    <p><b>With thanks to</b><br>Weather and place search: Open-Meteo.com (CC BY 4.0), places from GeoNames<br>Radio stations: radio-browser.info<br>Public holidays: GOV.UK (Open Government Licence) and Nager.Date<br>Arcade game names: MAME 2003-Plus<br>Packaged foods: Open Food Facts (Open Database Licence)<br>Barcode reading: ZXing (Apache 2.0)<br>Lettering: Lobster, Caveat, Fraunces, Outfit, Space Grotesk, Orbitron, Mr Dafoe, Rajdhani and Press Start 2P (SIL Open Font License)<br>QR codes: qrcode-generator by Kazuhiko Arase (MIT)</p></div></div>
+  <div id="setup" class="screen"><h1 id="suTitle"></h1><span id="suStep"></span><div id="suBody"></div><div id="suFoot"><button id="suBack">Back</button><button id="suNext" class="main"></button></div></div>
+</div>
+<canvas id="festive"></canvas>
+<div id="opening"><span id="openingText"></span></div>
+<div id="standby"><iframe id="sbScene" src="about:blank" title="Screensaver" tabindex="-1"></iframe><iframe id="sbTune" src="about:blank" title="Music" tabindex="-1" aria-hidden="true"></iframe><button id="sbMusic" aria-label="Music on or off"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button><div id="sbText"><div id="sbClock"></div><div id="sbDate"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="js/vendor-qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/seasons.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/scene-valley.js"></script>
+<script src="js/scene-city.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/forecast.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/radio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/timers.js"></script>
+<script src="js/jukebox.js"></script>
+<script src="js/food.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/calories.js"></script>
+<script src="js/services.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/tidy.js"></script>
+<script src="js/saver.js"></script>
+<script src="js/arrange.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/newapp.js"></script>
+<script src="js/main.js"></script>
+<script src="js/news.js"></script>
+</body>
+</html>

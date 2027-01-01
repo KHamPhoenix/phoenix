@@ -1,0 +1,210 @@
+/* Food: recipes and the calorie counter. */
+#food,#recipes,#calories{padding:24px 30px;gap:0;background:#1A1020;overflow:hidden;display:none}#food.open,#recipes.open,#calories.open{display:block}
+#food button,#recipes button,#calories button{color:#F2F4F7}.fdTop{display:flex;align-items:center;justify-content:space-between;height:60px;padding-right:112px}.fdTop h1{margin:0;font-size:34px}.fdTop .grp .pill{margin-left:10px;background:#2C2236}#food .x,#recipes .x,#calories .x{top:24px;right:30px;z-index:2;color:#14181F}
+.fa.fd{border-radius:24px;display:flex;flex-direction:column;align-items:center;color:#F2F4F7}.fa.fd small{font-size:17px;color:#D9CCE4;margin-top:8px}
+#fdBg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#recipes #fdBg,#calories #fdBg{opacity:.55}
+#food>.fdTop,#fdApps,.fdHint,#recipes>.fdTop,#rcSearch,#rcChips,#rcWhat,#calories>.fdTop{position:relative;z-index:1}
+#rcList,#clBody{z-index:1}
+#fdApps{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:24px;margin-top:24px}
+.tall #fdApps{grid-template-columns:1fr;grid-row-gap:20px}
+.fa.fd{position:relative;overflow:hidden;background:rgba(26,16,34,.62);backdrop-filter:blur(2px);box-shadow:inset 0 -4px 0 var(--vc);text-shadow:0 2px 8px rgba(0,0,0,.6);height:340px}
+.fa.fd svg{stroke:var(--vc)}
+.fa.fd{justify-content:flex-start;padding-top:30px}
+.fa.fd>svg{display:none}
+.fa.fd>b{font-size:34px}
+.fa.fd>canvas.fdArt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fa.fd>svg,.fa.fd>b,.fa.fd>small{position:relative;z-index:1}
+.fdHint{margin-top:18px;font-size:16px;color:#C9B8D6;text-align:center}
+.fdTop .grp{display:flex;align-items:center}
+.pill.on{background:#F5B544;color:#1A1020}
+.fdPanel{background:rgba(20,14,26,.86);border-radius:20px;padding:18px 22px}
+.fdIn{height:56px;padding:0 18px;border-radius:14px;border:1.5px solid #6B5A78;background:#120C18;color:#F2F4F7;font-family:inherit;font-size:21px;min-width:0}
+.fdIn:focus{outline:none;border-color:#F5B544}
+.fdBtn{height:56px;padding:0 22px;border-radius:14px;border:0;background:#F5B544;color:#1A1020;font-size:19px;font-weight:700;white-space:nowrap}
+.fdBtn.alt{background:#2C2236;color:#F2F4F7}
+.fdBtn.sm{height:42px;padding:0 16px;font-size:16px;border-radius:12px}
+.fdBtn:active{filter:brightness(1.2)}
+.fdMsg{padding:30px 10px;text-align:center;font-size:19px;color:#C9B8D6}
+/* recipes */
+#rcSearch{display:flex}
+#rcSearch>*+*{margin-left:12px}
+#rcSearch .fdIn{flex:1}
+#rcChips>*+*{margin-left:10px}
+#rcChips{display:flex;margin:14px 0 12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#rcChips::-webkit-scrollbar{display:none}
+#rcChips button{flex:0 0 auto;height:42px;padding:0 18px;border-radius:21px;border:1.5px solid #6B5A78;background:rgba(18,12,24,.8);font-size:16px}
+#rcChips button.gold{border-color:#F5B544;color:#F5B544;font-weight:700}
+#rcChips button:active,#rcChips button.on{background:#F5B544;color:#1A1020;border-color:#F5B544}
+#rcWhat{font-size:18px;color:#C9B8D6;margin:0 2px 10px;min-height:24px}
+#rcList{position:absolute;left:32px;right:20px;bottom:0;top:258px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 12px 40px 0;font-size:0;display:block}
+.tall #rcList{top:258px}
+#recipes.saved #rcList{top:120px}
+#recipes.saved #rcSearch,#recipes.saved #rcChips{display:none}
+.rcCard{position:relative;display:inline-block;vertical-align:top;width:31.6%;margin:0 2.6% 26px 0;height:400px;border:0;padding:0;border-radius:22px;overflow:hidden;background:#241A2E;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.rcCard:nth-child(3n){margin-right:0}
+.tall .rcCard{width:48.5%;margin-right:3%;height:420px}
+.tall .rcCard:nth-child(3n){margin-right:3%}
+.tall .rcCard:nth-child(2n){margin-right:0}
+.rcCard:active{transform:scale(.98)}
+.rcCard .ph{display:block;width:100%;height:290px;background:#2C2236 center/cover no-repeat}
+.tall .rcCard .ph{height:300px}
+.rcCard .nm{display:block;font-size:23px;font-weight:700;padding:14px 18px 4px;line-height:28px;height:56px;overflow:hidden;color:#F2F4F7}
+.rcCard .sub{display:block;font-size:16px;color:#C9B8D6;padding:0 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcMore{display:none;position:absolute;right:44px;bottom:22px;z-index:2;height:52px;padding:0 22px;border-radius:26px;border:0;background:#F5B544;color:#1A1020;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.rcCard .hrt{position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:26px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.rcCard .hrt svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2}
+.rcSave svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}
+.rcCard .hrt.on svg,.rcSave.on svg{fill:#F43F5E;stroke:#F43F5E}
+#rcDetail{display:none;position:absolute;left:32px;right:32px;top:104px;bottom:20px;overflow-y:auto;background:rgba(20,14,26,.92);border-radius:22px;padding:24px 28px;z-index:3}
+#rcDetail .top{display:flex}
+#rcDetail .top>img.big{margin-right:28px}
+.tall #rcDetail .top>img.big{margin:0 0 18px}
+.tall #rcDetail .top{flex-direction:column}
+#rcDetail img.big{width:380px;height:285px;object-fit:cover;border-radius:16px;flex:0 0 auto}
+.tall #rcDetail img.big{width:100%;height:520px}
+#rcDetail h2{font-size:34px;margin:0 0 6px;line-height:1.15}
+#rcDetail .tags{font-size:17px;color:#C9B8D6;margin-bottom:16px}
+#rcDetail .acts{display:flex;flex-wrap:wrap;margin-bottom:4px}
+#rcDetail .acts>*{margin:0 12px 12px 0}
+.rcSave{display:flex;align-items:center}
+.rcSave svg{margin-right:8px}
+#rcDetail h3{font-size:22px;color:#F5B544;margin:22px 0 10px}
+#rcIng{columns:2;column-gap:30px;font-size:19px;line-height:1.45;padding:0;margin:0;list-style:none}
+#rcIng li{break-inside:avoid;-webkit-column-break-inside:avoid;padding:3px 0;display:flex}
+#rcIng li b{margin-right:10px}
+#rcIng li b{color:#F5B544;font-weight:600;min-width:0}
+#rcSteps{font-size:20px;line-height:1.55;padding-left:30px;margin:0}
+#rcSteps li{margin-bottom:12px;padding-left:6px}
+#rcSteps li.done{opacity:.4;text-decoration:line-through}
+/* calories */
+#clTabs{display:flex}
+#clBody{position:absolute;left:32px;right:32px;top:178px;bottom:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#clWhoBar{position:absolute;left:32px;right:32px;top:104px;height:62px;display:flex;align-items:center;z-index:1;overflow-x:auto}
+.clWho{flex:0 0 auto;display:flex;align-items:center;height:56px;padding:0 22px 0 8px;margin-right:12px;border-radius:28px;border:2px solid rgba(255,255,255,.15);background:rgba(18,12,24,.85);font-size:20px;font-weight:600}
+.clWho i{width:40px;height:40px;border-radius:20px;background:var(--pc,#3A2E46);color:#140E1A;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:12px;font-size:20px}
+.clWho.on{border-color:var(--pc);background:rgba(40,28,50,.95);box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 18px var(--pc)}
+.clWho.add{color:#C9B8D6;font-weight:500}
+.clWho.add i{background:#3A2E46;color:#F2F4F7}
+.clCols{display:flex;flex-wrap:wrap}
+.clCols button{width:52px;height:52px;border-radius:26px;border:3px solid transparent;margin:0 10px 10px 0}
+.clCols button.on{border-color:#fff}
+#clDay>*+*{margin-left:16px}
+#clDay{display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+#clDay b{font-size:24px;min-width:240px;text-align:center}
+#clDay button{width:52px;height:52px;border-radius:26px;border:1.5px solid #6B5A78;background:rgba(18,12,24,.8);font-size:26px}
+#clTop{display:grid;grid-template-columns:330px 1fr;grid-gap:16px;margin-bottom:16px}
+.tall #clTop{grid-template-columns:1fr}
+#clRing{display:flex;align-items:center}
+#clRing .ring{margin-right:22px}
+#clRing .ring{width:150px;height:150px;border-radius:75px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+#clRing .ring div{width:118px;height:118px;border-radius:59px;background:#16101C;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#clRing .ring b{font-size:32px}
+#clRing .ring small{font-size:14px;color:#C9B8D6}
+#clRing .nums{font-size:18px;line-height:1.7;color:#C9B8D6}
+#clRing .nums b{color:#F2F4F7}
+#clWeek .bar+.bar{margin-left:10px}
+#clWeek{display:flex;align-items:flex-end;height:150px;position:relative}
+#clWeek .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:14px;color:#C9B8D6}
+#clWeek .bar i{display:block;width:70%;border-radius:8px 8px 3px 3px;background:#7C5CBF;margin-bottom:6px;min-height:3px}
+#clWeek .bar i.over{background:#F43F5E}
+#clWeek .bar.today{color:#F5B544}
+#clWeek .bar.today i{outline:2px solid #F5B544}
+#clWeek .line{position:absolute;left:0;right:0;border-top:2px dashed rgba(245,181,68,.6);pointer-events:none}
+#clMeals{display:grid;grid-template-columns:1fr 1fr;grid-gap:16px}
+.tall #clMeals{grid-template-columns:1fr}
+.clMeal h4{display:flex;align-items:center;margin:0 0 8px;font-size:22px}
+.clMeal h4 span{flex:1}
+.clMeal h4 em{font-style:normal;color:#F5B544;margin-right:12px;font-size:19px}
+.clRow{display:flex;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:18px}
+.clRow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clRow span small{color:#AFA0BE;font-size:15px;margin-left:8px}
+.clRow b{margin:0 12px;font-weight:600}
+.clX{width:38px;height:38px;border-radius:19px;border:0;background:#2C2236;font-size:20px;flex:0 0 auto;line-height:1}
+.clMeal .foot{display:flex;justify-content:flex-end;margin-top:8px}
+.clMeal .none{color:#8F80A0;font-size:17px;padding:6px 0}
+#clPop{display:none;position:absolute;left:50%;top:20px;bottom:20px;width:860px;margin-left:-430px;background:#1E1628;border-radius:24px;padding:22px 26px;z-index:5;box-shadow:0 20px 60px rgba(0,0,0,.6);flex-direction:column}
+.tall #clPop{width:740px;margin-left:-370px}
+#clPop .ph{display:flex;align-items:center;margin-bottom:14px}
+#clPop .ph b{flex:1;font-size:26px}
+#clPopTabs{display:flex;margin-bottom:6px;flex-wrap:wrap}
+#clPopTabs button{margin:0 8px 8px 0}
+#clPopTabs button{height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #6B5A78;background:transparent;font-size:16px}
+#clPopTabs button.on{background:#F5B544;color:#1A1020;border-color:#F5B544}
+#clPopBody{flex:1;overflow-y:auto;min-height:0}
+.clLine{display:flex;margin-bottom:12px;align-items:center}
+.clLine>*+*{margin-left:12px}
+.clLine .fdIn{flex:1}
+.clRes{display:flex;align-items:center;width:100%;border:0;background:#2A2034;border-radius:14px;padding:12px 16px;margin-bottom:8px;text-align:left;font-size:18px}
+.clRes span{flex:1;min-width:0}
+.clRes small{display:block;color:#AFA0BE;font-size:14px;margin-top:2px}
+.clRes b{color:#F5B544;white-space:nowrap;margin-left:12px}
+.clRes .clX{margin-left:10px}
+.clSub{font-size:15px;color:#AFA0BE;margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.06em}
+#clAmt{background:#2A2034;border-radius:16px;padding:18px}
+#clAmt h5{font-size:22px;margin:0 0 4px}
+#clAmt .src{color:#AFA0BE;font-size:15px;margin-bottom:14px}
+.clStep{display:flex;align-items:center}
+.clStep>*+*{margin-left:12px}
+.clStep button{width:56px;height:56px;border-radius:28px;border:0;background:#3A2E46;font-size:28px}
+.clStep .fdIn{width:140px;text-align:center;flex:0 0 auto}
+.clMode{display:flex;margin-bottom:14px}
+.clMode>*+*{margin-left:8px}
+.clMode button{height:42px;padding:0 16px;border-radius:21px;border:1.5px solid #6B5A78;background:transparent;font-size:16px}
+.clMode button.on{background:#7C5CBF;border-color:#7C5CBF}
+.clKcal{font-size:40px;font-weight:700;color:#F5B544;margin:16px 0}
+.clChk input{margin-right:10px}
+.clChk{display:flex;align-items:center;font-size:18px;margin:6px 0 14px}
+.clChk input{width:26px;height:26px}
+#clWtTop{display:grid;grid-template-columns:420px 1fr;grid-gap:16px}
+.tall #clWtTop{grid-template-columns:1fr}
+#clChart{width:100%;height:300px;display:block}
+.clStats{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:10px;margin-top:14px}
+.clStats div{background:rgba(20,14,26,.86);border-radius:14px;padding:12px;text-align:center;font-size:14px;color:#AFA0BE}
+.clStats b{display:block;font-size:22px;color:#F2F4F7;margin-top:4px}
+.clSet{display:grid;grid-template-columns:260px 1fr;grid-row-gap:14px;grid-column-gap:18px;align-items:center;font-size:19px}
+.tall .clSet{grid-template-columns:1fr}
+.clSet .note{grid-column:1/-1;color:#AFA0BE;font-size:15px}
+.clSeg{display:flex;flex-wrap:wrap;margin-bottom:-8px}
+.clSeg button{margin:0 8px 8px 0}
+.clSeg button{height:48px;padding:0 18px;border-radius:24px;border:1.5px solid #6B5A78;background:transparent;font-size:17px}
+.clSeg button.on{background:#7C5CBF;border-color:#7C5CBF}
+#clScan{position:relative;width:100%;height:420px;border-radius:18px;overflow:hidden;background:#000}
+#clScanV{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#clScan .guide{position:absolute;left:15%;right:15%;top:20%;bottom:20%;border:4px solid #F5B544;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+#clScan .guide::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:3px;background:#F43F5E;animation:clLaser 1.6s ease-in-out infinite alternate}
+@keyframes clLaser{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+#clScanMsg{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:20px;font-weight:600;text-shadow:0 2px 6px #000}
+.clScanTip{margin-top:12px;font-size:17px;color:#AFA0BE}
+.clNavRow{display:flex;align-items:center;margin-bottom:14px}
+.clNavRow #clDay{flex:1;margin:0}
+.clNavRow #clRange{margin-bottom:0}
+.tall .clNavRow{flex-direction:column}
+.tall .clNavRow #clDay{margin-top:12px}
+.clBig{position:relative;display:flex;align-items:flex-end;height:360px;padding-top:20px}
+.clBig .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:transparent;padding:0;font-size:14px;color:#C9B8D6;min-width:0}
+.clBig .b+.b{margin-left:8px}
+.clBig.many .b+.b{margin-left:3px}
+.clBig .b span{margin-bottom:4px;font-size:15px}
+.clBig .b i{display:block;width:80%;border-radius:8px 8px 3px 3px;background:#7C5CBF}
+.clBig.many .b i{width:100%;border-radius:4px 4px 2px 2px}
+.clBig .b i.over{background:#F43F5E}
+.clBig .b i.none{background:#3A2E46}
+.clBig .b em{font-style:normal;height:24px;line-height:24px;margin-top:6px;white-space:nowrap}
+.clBig .b.today em{color:#F5B544;font-weight:700}
+.clBig .b.today i{box-shadow:0 0 0 2px #F5B544}
+.clBig .b.fut{opacity:.25}
+.clBig .line{position:absolute;left:0;right:0;border-top:2px dashed rgba(245,181,68,.7);pointer-events:none}
+.clBig .line span{position:absolute;right:0;top:-24px;font-size:14px;color:#F5B544}
+.clHint{font-size:15px;color:#AFA0BE;margin-top:8px}
+.clVerdict{font-size:20px}
+.clVerdict b{color:#F5B544}
+.clWHead{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.clWHead .clSeg button{height:42px;font-size:15px;padding:0 14px}
+.clUnits button.on{background:#F5B544;border-color:#F5B544;color:#1A1020}
+.tall #clTabs .pill,.tall #recipes .grp .pill{padding:0 14px;margin-left:6px;font-size:16px}
+.fdTop .pill.on,#food .x,#recipes .x,#calories .x,.fdBtn:not(.alt),#rcChips button.on,#clPopTabs button.on,#rcMore{color:#1A1020!important}#rcChips button.gold:not(.on){color:#F5B544!important}
+#clPop .pill{background:#F5B544;color:#1A1020!important}#fdApps.one{grid-template-columns:1fr}.fa.fd{height:440px}.tall .fa.fd{height:420px}
+#rcList{top:236px}.tall #rcList{top:236px}#recipes.saved #rcList{top:104px}#rcSearch{margin-top:10px}.rcCard{height:380px}.rcCard .ph{height:270px}#rcDetail,.tall #rcDetail{top:96px}#clWhoBar{top:86px}#clBody{top:156px}
+.fdTop .grp .pill.on{background:#F5B544}#rcDetail{background:#171020}#clWeek .line,.clBig .line{border:0;border-top:2px dashed rgba(245,181,68,.65);border-radius:0;padding:0;height:0;min-height:0;background:none}#calories~#toast{z-index:9}.fdSteps{font-size:20px;line-height:1.6;color:#DCCFE8;max-width:820px}.fdSteps b{color:#F5B544}.clCode{display:flex;margin-top:14px;align-items:center}.clCode .fdIn{width:300px;margin-right:12px}
+.tall .fdTop{padding-right:112px}.tall #calories h1{font-size:24px}.tall .fdTop .grp .pill{margin-left:5px}.tall .fdTop .grp .pill{padding:0 12px;font-size:15px;margin-left:6px}.tall .fdTop h1{font-size:28px}
