@@ -20,6 +20,10 @@ An independent project. Not connected with, or approved by, Meta.
 
 Windows may warn that it doesn't know the program. That's because it isn't signed with a paid certificate. Everything it does is in `installer/`, in plain text, if you want to check.
 
+## Backgrounds
+
+A valley, a riverside city or a harbour village by the sea. Each one follows the real sun, moon, weather and seasons where you are. They can have quiet sounds too, such as waves, birdsong or far-off traffic, if you turn them on.
+
 ## What it does to your Portal
 
 - It goes on as an ordinary app. It only becomes the home screen if you choose that, and one click puts the old one back.
