@@ -8,8 +8,8 @@ android {
         applicationId = "io.github.khamphoenix.phoenix"
         minSdk = 28        // Portal+ (Android 9)
         targetSdk = 29     // 10" Portal (Android 10)
-        versionCode = 24
-        versionName = "0.23"
+        versionCode = 26
+        versionName = "0.25"
     }
 }
 
