@@ -33,7 +33,7 @@ function checkUpdates() {
 document.title = APP.name;
 [].forEach.call(document.querySelectorAll(".appName"), function (e) { e.textContent = APP.name; });
 $("ver").textContent = Native ? Native.version() : "test";
-applyLook(); setInterval(applyLook, 900000); if (APP.site) $("abSite").innerHTML = "<b>Get it only from " + esc(APP.site) + "</b><br>Free to use at home. Please share that link with friends, not copies of the files."; fit(); wireRadio(); wireApps(); wireSetup();
+applyLook(); setInterval(applyLook, 900000); if (APP.site) $("abSite").innerHTML = "<b>Get it only from " + esc(APP.site) + "</b><br>Free to use at home. Please share that link with friends, not copies of the files."; if (APP.tips) { var tipQ = qrcode(0, "M"); tipQ.addData("https://" + APP.tips); tipQ.make(); $("abTips").innerHTML = tipQ.createSvgTag({ cellSize: 4, margin: 8, scalable: true }) + "<p><b>Like it? You can buy KHam a coffee</b><br>Scan this with your phone, or go to " + esc(APP.tips) + ". There's no need to: everything in " + APP.name + " is free and stays that way.</p>"; } fit(); wireRadio(); wireApps(); wireSetup();
 $("weather").onclick = openForecast; $("calendar").onclick = openMonth;
 $("mPrev").onclick = function () { month.shift--; renderMonth(); };
 $("mNext").onclick = function () { month.shift++; renderMonth(); };
