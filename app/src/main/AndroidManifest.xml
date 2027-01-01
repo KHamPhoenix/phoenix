@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- keeps the radio or a timer going while another app is showing -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- only for scanning barcodes in the Calorie counter, and only after the person says yes on the device -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- for the Jukebox, which plays music from a memory stick -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <!-- only for the Arcade: to see the game files somebody has put in the Arcade folder, and to stand the screen up for upright games -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name="io.github.khamphoenix.phoenix.MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Off until the person chooses "Use as my home screen", so installing changes nothing -->
+        <activity-alias
+            android:name="io.github.khamphoenix.phoenix.HomeScreen"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="io.github.khamphoenix.phoenix.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Off until the Jukebox is turned on, so nobody else is asked about memory sticks -->
+        <activity-alias
+            android:name="io.github.khamphoenix.phoenix.StickReader"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="io.github.khamphoenix.phoenix.MainActivity">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/sticks" />
+        </activity-alias>
+
+        <!-- These open nothing. Each just remembers whether that extra is turned on -->
+        <activity-alias android:name="io.github.khamphoenix.phoenix.Recipes" android:enabled="false" android:exported="false" android:targetActivity="io.github.khamphoenix.phoenix.MainActivity" />
+        <activity-alias android:name="io.github.khamphoenix.phoenix.Calories" android:enabled="false" android:exported="false" android:targetActivity="io.github.khamphoenix.phoenix.MainActivity" />
+
+        <activity-alias android:name="io.github.khamphoenix.phoenix.Arcade" android:enabled="false" android:exported="false" android:targetActivity="io.github.khamphoenix.phoenix.MainActivity" />
+
+        <activity
+            android:name="io.github.khamphoenix.phoenix.ArcadeScreen"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:exported="false" />
+
+        <service android:name="io.github.khamphoenix.phoenix.KeepAlive" android:exported="false" />
+
+        <!-- Closes apps once they have been left. Does nothing until Phoenix Setup turns it on -->
+        <service
+            android:name="io.github.khamphoenix.phoenix.Closer"
+            android:exported="true"
+            android:label="Phoenix: close apps when I leave them"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/closer" />
+        </service>
+    </application>
+</manifest>
