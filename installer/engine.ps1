@@ -166,6 +166,16 @@ function Get-PutWords($On, $New) {
   if ($On.Number -gt $New.Number) { return [pscustomobject]@{ Button = "Phoenix is newer"; Line = "It has Phoenix $($On.Name), newer than the $($New.Name) in this folder."; Do = $false } }
   return [pscustomobject]@{ Button = "Phoenix is up to date"; Line = "Phoenix $($On.Name) is on it, the latest in this folder."; Do = $false }
 }
+# Room left on the Portal, in bytes. Apps and games share it. Known is false when the Portal didn't say.
+function Get-Space($Portal) {
+  $r = [pscustomobject]@{ Known = $false; Free = [long]0; All = [long]0 }
+  if ((Invoke-Shell $Portal "df -k /data") -match "(?m)\s(\d+)\s+\d+\s+(\d+)\s+\d+%\s") { $r.Known = $true; $r.All = [long]$Matches[1] * 1024; $r.Free = [long]$Matches[2] * 1024 }
+  return $r
+}
+function Get-SizeWords([long]$Bytes) { if ($Bytes -ge 1GB) { return ("{0:0.0} GB" -f ($Bytes / 1GB)) }; return ("{0:0} MB" -f [Math]::Max(0, $Bytes / 1MB)) }
+# Android slows down, then refuses new apps, once it is nearly full, so some is always kept back. Times is how much more than its file something needs.
+$script:KeepFree = [long](500MB)
+function Test-Room($Space, [long]$Size, [double]$Times = 1) { return (-not $Space.Known -or ($Space.Free - $Size * $Times) -ge $script:KeepFree) }
 function Open-Phoenix($Portal, [string]$Extra = "") { [void](Invoke-Shell $Portal ("am start -n $script:Phoenix/.MainActivity $Extra").Trim()) }
 
 function Get-AndroidName([int]$Sdk) { switch ($Sdk) { 28 { "9" } 29 { "10" } 30 { "11" } default { "(level $Sdk)" } } }

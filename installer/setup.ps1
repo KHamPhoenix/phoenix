@@ -4,7 +4,7 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 . (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "engine.ps1")
 $here = $script:Here; $log = Join-Path $here "setup-log.txt"
 $script:Pump = { [Windows.Forms.Application]::DoEvents() }
-$script:busy = $false; $script:portal = $null; $script:said = ""; $script:verFor = ""; $script:put = $null
+$script:busy = $false; $script:portal = $null; $script:said = ""; $script:verFor = ""; $script:put = $null; $script:space = $null
 
 function Color($hex) { [Drawing.ColorTranslator]::FromHtml($hex) }
 function Font($size, $bold) { $st = [Drawing.FontStyle]::Regular; if ($bold) { $st = [Drawing.FontStyle]::Bold }; New-Object Drawing.Font("Segoe UI", $size, $st) }
@@ -25,7 +25,7 @@ $bHome = Button "2. Make it the home screen" 284 156 268 $false
 $bBack = Button "Put the old home back" 564 156 232 $false
 
 $drop = New-Object Windows.Forms.Label; $drop.SetBounds(24, 222, 772, 130); $drop.BackColor = Color "#1B2029"; $drop.BorderStyle = "FixedSingle"; $drop.TextAlign = "MiddleCenter"; $drop.Font = Font 14 $true; $drop.Cursor = "Hand"; $drop.Anchor = "Top,Left,Right"
-$drop.Text = "3. Add more apps: drag app files here, or click to choose them`n`n.apk   .apkm   .xapk   .apks`nArcade games: .zip"; $w.Controls.Add($drop)
+$dropWords = "3. Add more apps: drag app files here, or click to choose them`n.apk   .apkm   .xapk   .apks      Arcade games: .zip"; $drop.Text = $dropWords; $w.Controls.Add($drop)
 $list = New-Object Windows.Forms.TextBox; $list.Multiline = $true; $list.ReadOnly = $true; $list.ScrollBars = "Vertical"; $list.BorderStyle = "None"; $list.BackColor = Color "#0E1116"; $list.ForeColor = Color "#DCE1EA"; $list.SetBounds(24, 366, 772, 148); $list.Anchor = "Top,Bottom,Left,Right"; $w.Controls.Add($list)
 $bHelp = Button "Guide" 24 582 120 $false; $bHelp.Anchor = "Bottom,Left"
 $bArc = Button "Arcade" 154 582 186 $false; $bArc.Anchor = "Bottom,Left"
@@ -44,14 +44,20 @@ function Buttons {
   $on = Ready; foreach ($b in $bPut, $bHome, $bBack, $bGone, $bApps, $bJuke, $bMeta, $bArc, $bFast) { $b.Enabled = $on }
   if ($script:put) { $bPut.Text = $script:put.Button; Paint $bPut $script:put.Do } else { $bPut.Text = "1. Put Phoenix on"; Paint $bPut $true }
 }
+function Show-Space {
+  $t = $dropWords; $s = $script:space
+  if ($s -and $s.Known) { $t += "`n`nSpace left for apps and games: $(Get-SizeWords $s.Free) of $(Get-SizeWords $s.All)"; if ($s.Free -lt 2 * $script:KeepFree) { $t += "`nNearly full. Remove some apps or games before adding more." } }
+  if ($drop.Text -ne $t) { $drop.Text = $t }
+}
 function Look {
   if ($script:busy -or -not $script:Adb) { return }
   $script:busy = $true; $keep = $script:Pump; $script:Pump = { }      # a quick look: clicks wait their turn until it is over
   try {
     $script:portal = Get-Portal
-    if ($script:portal.State -ne "ready") { $script:verFor = ""; $script:put = $null }
-    elseif ($script:verFor -ne $script:portal.Serial) { $script:put = Get-PutWords (Get-PhoenixOn $script:portal) (Get-PhoenixHere); $script:verFor = $script:portal.Serial }
+    if ($script:portal.State -ne "ready") { $script:verFor = ""; $script:put = $null; $script:space = $null }
+    elseif ($script:verFor -ne $script:portal.Serial) { $script:put = Get-PutWords (Get-PhoenixOn $script:portal) (Get-PhoenixHere); $script:space = Get-Space $script:portal; $script:verFor = $script:portal.Serial }
   } catch { $script:portal = $null } finally { $script:Pump = $keep; $script:busy = $false }
+  Show-Space
   if (-not $script:portal) { Show-State "The USB tool isn't answering. Close this window and open it again." "#FF9B8F"; Buttons; return }
   if ($script:portal.State -eq "ready") { Show-State ("Ready. {0} is connected, with Android {1}.`n{2}" -f $script:portal.Model, (Get-AndroidName $script:portal.Android), $script:put.Line) "#8FE3A0" } else { Show-State (Get-Words $script:portal.State) "#FFD07A" }
   Buttons
@@ -69,7 +75,9 @@ function Add-Apps($files) {
   if (-not $good.Count) { return }
   Work "Putting apps on. Leave the cable in." {
     foreach ($f in $good) {
-      $n = [IO.Path]::GetFileName($f); Say "$n ..."; $was = Get-Packages $script:portal; $r = Install-App $script:portal $f
+      $n = [IO.Path]::GetFileName($f); $room = Get-Space $script:portal; $size = (Get-Item -LiteralPath $f).Length
+      if (-not (Test-Room $room $size 2.5)) { Say "${n}: not put on. It needs about $(Get-SizeWords ($size * 2.5)) while it goes on, and the Portal has $(Get-SizeWords $room.Free) left. Remove some apps or games first."; continue }
+      Say "$n ..."; $was = Get-Packages $script:portal; $r = Install-App $script:portal $f
       if ($r.Ok) { Save-Name $was (Get-Packages $script:portal) $f; Say "   Done. It's on the Portal." } else { Say "   Not installed. $($r.Why)"; try { Add-Content -LiteralPath $log -Value $r.Raw -Encoding UTF8 } catch { } }
     }
   }
@@ -77,7 +85,11 @@ function Add-Apps($files) {
 function Add-Games($files) {
   Work "Copying games. Leave the cable in." {
     Set-Arcade $script:portal; $ok = 0
-    foreach ($f in $files) { $n = [IO.Path]::GetFileName($f); $why = Add-Game $script:portal $f; if ($why) { Say "${n}: not copied, as $why." } else { Say "$n is on the Portal."; $ok++ } }
+    foreach ($f in $files) {
+      $n = [IO.Path]::GetFileName($f); $room = Get-Space $script:portal
+      if (-not (Test-Room $room (Get-Item -LiteralPath $f).Length)) { Say "${n}: not copied. The Portal is nearly full, with $(Get-SizeWords $room.Free) left. Remove some apps or games first."; break }
+      $why = Add-Game $script:portal $f; if ($why) { Say "${n}: not copied, as $why." } else { Say "$n is on the Portal."; $ok++ }
+    }
     if (-not $ok) { return }
     if (-not (@(Get-Addons $script:portal | Where-Object { $_.Key -eq "arcade" })[0].On)) { Say "Now click Arcade to turn it on." } elseif (-not (Get-RetroArch $script:portal)) { Say "Now click Arcade to put RetroArch on, which plays them." } else { Say "Open the Arcade on the Portal to see them." }
   }
@@ -171,11 +183,11 @@ $bJuke.Add_Click({
   }
 })
 # One window for the Arcade. Gives back which button was clicked.
-function Ask-Arcade($ra, $count) {
+function Ask-Arcade($ra, $count, $left) {
   $d = New-Object Windows.Forms.Form; $d.Text = "Arcade"; $d.ClientSize = New-Object Drawing.Size(560, 372); $d.StartPosition = "CenterParent"; $d.FormBorderStyle = "FixedDialog"; $d.MaximizeBox = $false; $d.MinimizeBox = $false; $d.BackColor = $w.BackColor; $d.ForeColor = $w.ForeColor; $d.Font = $w.Font; $d.AutoScaleMode = "Dpi"
   $l = New-Object Windows.Forms.Label; $l.SetBounds(20, 14, 520, 112); $d.Controls.Add($l)
   $has = "RetroArch isn't on this Portal yet. It's a separate free program that plays the games, about 180 MB, and comes straight from its makers."; if ($ra) { $has = "RetroArch is on this Portal." }
-  $l.Text = "The Arcade comes with no games. Add .zip game files you have the right to use, with their names left as they are.`n`n$has`nGames on the Portal: $count"
+  $l.Text = "The Arcade comes with no games. Add .zip game files you have the right to use, with their names left as they are.`n`n$has`nGames on the Portal: $count$left"
   $y = 138; $tag = $null
   foreach ($x in @("ra", $(if ($ra) { "Redo RetroArch's settings" } else { "1. Put RetroArch on" })), @("add", "2. Add games"), @("del", "Remove games")) {
     $b = New-Object Windows.Forms.Button; $b.Text = $x[1]; $b.Tag = $x[0]; $b.SetBounds(20, $y, 520, 48); $b.FlatStyle = "Flat"; $b.FlatAppearance.BorderSize = 0; $b.Font = Font 11 $true; $b.DialogResult = "OK"; $b.BackColor = Color "#2B323E"
@@ -193,9 +205,11 @@ $bArc.Add_Click({
     if ($v.Number -lt 9) { Say "The Arcade needs a newer Phoenix. Click the first button, then come back."; return }
     if (-not (@(Get-Addons $script:portal | Where-Object { $_.Key -eq "arcade" })[0].On)) { if (Set-Addon $script:portal "arcade" $true) { Say "Arcade is on. Its button is on the Portal's home screen." } else { Say "The Arcade couldn't be turned on. On the Portal, try Phoenix, Settings, Arcade."; return } }
     Set-Arcade $script:portal; $ra = Get-RetroArch $script:portal; $games = @(Get-Games $script:portal)
-    $do = Ask-Arcade $ra $games.Count
+    $room = Get-Space $script:portal; $left = ""; if ($room.Known) { $left = ".  Space left: $(Get-SizeWords $room.Free)" }
+    $do = Ask-Arcade $ra $games.Count $left
     if ($do -eq "ra") {
       if (-not $ra) {
+        if (-not (Test-Room $room 180MB 2.5)) { Say "RetroArch needs about 450 MB while it goes on, and the Portal has $(Get-SizeWords $room.Free) left. Remove some apps first."; return }
         Say "RetroArch: downloading from its makers ..."
         $f = Get-RetroArchFile $script:portal { param($mb) Show-State "Downloading RetroArch: $mb MB of about 180" "#FFD07A" }
         Show-State "Putting RetroArch on. This takes a minute or two." "#FFD07A"; $r = Install-App $script:portal $f
