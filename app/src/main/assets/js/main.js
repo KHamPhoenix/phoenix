@@ -6,6 +6,10 @@ function tick() {
   $("date").textContent = dateText(n) + (f ? "  " + f.badge : ""); $("sbDate").textContent = dateText(n);
 }
 /* After a few quiet minutes: a big clock over the living sky, dimmed at night. */
+/* Something is going on, so the screensaver waits: music of any kind, a timer, or another app or website on the screen. */
+function inUse() {
+  return radio.on || jb.active && (!jbAudio.paused || !!jb.waiting) || tm.running || tm.ringing || arr.on || !!Native && (!Native.inFront() || !!Native.soundOn && Native.soundOn());
+}
 function enterStandby(scene) {
   arrEnd(); closeScreens(); standby.on = true; saverStart(scene); $("standby").appendChild($("skyCanvas")); $("standby").classList.add("on"); skyHi(true); $("skyCanvas").style.cssText = ""; dim();
 }
@@ -36,6 +40,6 @@ $("mNext").onclick = function () { month.shift++; renderMonth(); };
 onStick(); onExtras(); refreshAll(); startSky(); startFestive(); requestAnimationFrame(artFrame); checkUpdates(); newApps();
 if (S.country && !S.stations.length) startStations();
 setInterval(tick, 1000);
-setInterval(function () { askNew(); renderUpcoming(); paintWeather(); if (standby.on) dim(); else if (S.done && !tm.ringing && Date.now() - standby.touched > S.standbyMinutes * 60000 && (!Native || Native.inFront())) enterStandby(); }, 30000);
+setInterval(function () { askNew(); renderUpcoming(); paintWeather(); if (standby.on) dim(); else if (inUse()) standby.touched = Date.now(); else if (S.done && Date.now() - standby.touched > S.standbyMinutes * 60000) enterStandby(); }, 30000);
 setInterval(loadWeather, 900000); setInterval(loadCalendars, 1200000); setInterval(checkUpdates, 86400000);
 if (!S.done) openSetup("hello", true);
