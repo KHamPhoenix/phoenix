@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phoenix guide</title>
+<style>
+body{margin:0;background:#FBFAF6;color:#1C2430;font:18px/1.6 "Segoe UI",system-ui,sans-serif}main{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:38px;line-height:1.2;margin:0 0 8px}h2{font-size:26px;margin:52px 0 10px;padding-top:20px;border-top:2px solid #E4DFD2}h3{font-size:19px;margin:26px 0 4px}
+ol,ul{padding-left:26px}li{margin:10px 0}a{color:#1F5E8C}nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0}
+.note{background:#FFF1D2;border-radius:12px;padding:14px 18px;margin:20px 0}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid #DDD7C8}th{font-weight:600}td:first-child{font-weight:600;width:38%}
+figure{margin:14px 0 22px}figure img{display:block;width:100%;max-width:560px;border-radius:12px}figcaption{font-size:16px;color:#4A5463;margin-top:6px}.two{display:flex;flex-wrap:wrap;gap:0 20px}.two figure{flex:1 1 260px}
+@media(max-width:600px){td,th{display:block;width:auto!important;padding:4px 0;border:0}tr{display:block;border-top:1px solid #DDD7C8;padding:10px 0}thead{display:none}}
+</style></head><body><main>
+<h1>Phoenix guide</h1>
+<p>Phoenix is a free home screen for Meta Portal devices. It isn't made or approved by Meta, and you use it at your own risk. It doesn't remove anything, and you can go back whenever you like.</p>
+<p>Only download it from <a href="https://github.com/KHamPhoenix/phoenix">github.com/KHamPhoenix/phoenix</a>. Please share that link, not copies of the files.</p>
+<figure><img src="pictures/home.jpg" alt="The Phoenix home screen on a 10-inch Portal, with the weather, calendar and a row of buttons"></figure>
+<nav><a href="#put">Put Phoenix on</a><a href="#yours">Make it yours</a><a href="#apps">Add more apps</a><a href="#fast">Keep it quick</a><a href="#facebook">Facebook's own apps</a><a href="#jukebox">The Jukebox</a><a href="#food">Recipes and calories</a><a href="#arcade">The Arcade</a><a href="#pads">Controllers</a><a href="#usb">Cable and connection problems</a><a href="#undo">Go back</a></nav>
+
+<h2 id="put">Put Phoenix on</h2>
+<p>You need a Windows 10 or 11 computer and a USB-C cable that carries data. Many phone charging cables only charge.</p>
+<ol>
+<li>Finish the Portal's own setup first, and take any update it offers.</li>
+<li>On the Portal, open <b>Settings</b>, then <b>Debug</b>, and turn on <b>ADB Enabled</b>. It shows a 4-digit code for you to type in. Then it asks <b>Allow USB debugging?</b> Tap <b>OK</b>.
+<div class="two"><figure><img src="pictures/adb.jpg" alt="The Portal's Settings, on the Debug page, with ADB Enabled switched on"></figure><figure><img src="pictures/ok.jpg" alt="The question Allow USB debugging, with Cancel and OK"></figure></div></li>
+<li>Plug the cable into the Portal and straight into the computer, not through a hub.
+<figure><img src="pictures/cable.jpg" alt="A USB-C cable plugged into the socket near the foot of a 10-inch Portal"><figcaption>The 10-inch Portal. Its socket is under a small flap. The second cable at the top is only a reflection.</figcaption></figure></li>
+<li>Open <b>Phoenix Setup</b>. If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>The Portal then asks a second question. Tick <b>Always allow from this computer</b> and tap <b>Allow</b>.
+<figure><img src="pictures/allow.jpg" alt="The second question, with a box for Always allow from this computer, and Allow and Cancel"><figcaption>We've blurred the long code. Yours will be different, and you don't need it.</figcaption></figure></li>
+<li>When the window says <b>Ready</b>, click <b>1. Put Phoenix on</b>, then follow the setup on the Portal.</li>
+<li>If you like it, click <b>2. Make it the home screen</b>.</li>
+</ol>
+
+<h3>Updating later</h3>
+<p>Download the newer Phoenix Setup, connect the Portal and click <b>1. Update Phoenix</b>. The window shows which version is on the Portal and which one you have. Your settings are kept.</p>
+
+<h2 id="yours">Make it yours</h2>
+<ul>
+<li><b>Move or hide buttons:</b> hold any button on the home screen for a second. Drag them into the order you want, tap the minus to hide one, and the plus to bring it back. Then tap <b>Done</b>.</li>
+<li><b>Weather and calendar:</b> while you're arranging, the four pictures at the top choose which boxes show, and which comes first. <b>Full width</b> stretches them right across the screen.</li>
+<li><b>News headlines:</b> in <b>Settings</b>, <b>News headlines</b>, pick up to three news services. They run along the bottom of the home screen. Tap them for the full list. You can add another service by its RSS address.</li>
+<li><b>Background:</b> in <b>Settings</b>, <b>Background</b>, pick a scene and how much of the screen it fills.</li>
+<li><b>Calendar style:</b> in <b>Settings</b>, <b>Calendar style</b>, choose Classic, Frosted sky, Wall planner or Big today.</li>
+<li><b>A button's picture, colour or icon:</b> in <b>Settings</b>, <b>Home screen buttons</b>, tap the button.</li>
+</ul>
+
+<h3>The screensaver</h3>
+<p>Leave the Portal alone and a big clock appears over the living sky. Around seasonal days a painted scene takes its place. Tap the note in the corner for music, or anywhere else to come back.</p>
+<figure><img src="pictures/screensaver.jpg" alt="The New Year screensaver: a snowy village under fireworks"></figure>
+
+<h2 id="apps">Add more apps</h2>
+<p>A Portal has no app shop of its own, so apps are added as files from your computer. YouTube and YouTube Music already work in Phoenix without an app.</p>
+<h3>1. Get the app's file</h3>
+<ul>
+<li><b>From the people who make it,</b> if they offer one. VLC, Jellyfin and RetroArch do.</li>
+<li><b>From <a href="https://www.apkmirror.com">apkmirror.com</a></b> for most others. It's a long-running site that keeps copies of free Android apps. It has nothing to do with Phoenix, and its adverts can look like download buttons, so look closely.</li>
+</ul>
+<div class="note"><b>Be careful where apps come from.</b> You'll be typing your passwords into them. Never use a "modded", "premium unlocked" or "free subscription" version.</div>
+<h3>2. Choose the right version</h3>
+<table><thead><tr><th>What the page says</th><th>What to pick</th></tr></thead><tbody>
+<tr><td>Android version</td><td>Most Portals run Android 9 or 10. Phoenix Setup shows which when it says <b>Ready</b>. Pick a version made for that number or lower.</td></tr>
+<tr><td>Architecture</td><td><b>arm64-v8a</b>, or one that says universal or noarch.</td></tr>
+<tr><td>APK or bundle</td><td>Either. Phoenix Setup opens both.</td></tr>
+<tr><td>Android TV or Wear</td><td>Not these. Choose the ordinary phone and tablet one.</td></tr>
+</tbody></table>
+<h3>3. Put it on</h3>
+<ol><li>Connect the Portal as before, and wait for <b>Ready</b>.</li><li>Drag the file onto the Phoenix Setup window. You can drop several at once.</li><li>When it says <b>Done</b>, the app is under <b>All apps</b> on the Portal. Phoenix then asks where you'd like it: on the home screen, in Video, Music or Games, or just in All apps. Well-known film, TV and music apps go into Video or Music by themselves.</li></ol>
+<h3>Getting back out of an app</h3>
+<p>Tap <b>Home</b> at the top left of the screen. The Portal draws that button in white, so over a white app such as VLC you may not see it, but it's still there. Switching the app to its dark theme, if it has one, makes it show up.</p>
+<h3>Taking an app off</h3>
+<p>Connect the Portal and click <b>Remove apps</b>. Tick the ones you don't want, then click <b>Remove ticked apps</b>. Only apps that have been added are listed, never the Portal's own.</p>
+<h3>If an app won't run</h3>
+<p>Some apps won't run even when they go on without a fault, because a Portal has no Google services. If one does that, try an older version, or remove it.</p>
+<h3>Another way, without the computer each time</h3>
+<p><a href="https://github.com/starbrightlab/immortal">Immortal</a> is a different home screen for Portals, with its own app store on the device. It needs the cable once to set up. You can have it and Phoenix on together.</p>
+
+<h2 id="fast">Keep it quick</h2>
+<p>A Portal slows down when apps are left running. Once Phoenix is the home screen, it closes each app you opened from it when you leave, behind a short "Closing" screen. Music apps are left alone while they're playing. To leave an app running, such as one that sends you messages, open <b>Settings</b> on the Portal, then <b>Closing apps</b>.</p>
+<p>Android only lets an app close another with its accessibility permission, which is a powerful one. Phoenix uses it for this and nothing else: it looks at Android's own page for the app being closed, and presses <b>Force stop</b>. Nothing is kept or sent. To turn it off, click <b>Speed up</b> in Phoenix Setup and untick it.</p>
+<p><b>Speed up</b> also has two parts of the Portal that run all day and that you may not need:</p>
+<ul>
+<li><b>The camera that follows people in calls.</b> On our 10-inch Portal it kept about two of the eight processor cores busy, all the time. With it off, the picture won't follow you round the room in video calls.</li>
+<li><b>Facebook's background player.</b></li>
+</ul>
+<p>They're switched off, not removed. Untick them to have them back.</p>
+
+<h2 id="facebook">Facebook's own apps</h2>
+<p>Phoenix leaves these alone unless you say otherwise. To take some off, click <b>Facebook apps</b> in Phoenix Setup, untick the ones you don't want and click <b>Save</b>. To put them back, tick them again.</p>
+<p>You can only do this while Phoenix is the home screen, to be on the safe side. Superframe, the photo frame, isn't on the list, because the old home screen can't start without it. Meta says apps taken off a Portal may not come back. Phoenix Setup puts back the copy kept on the Portal itself, but leave an app on if you rely on it.</p>
+<p>If you still use the Portal for video calls, keep Messenger or WhatsApp. The Facebook sign-in, updates and system parts aren't on the list, because turning those off can stop a Portal working.</p>
+
+<h2 id="jukebox">The Jukebox</h2>
+<p>An extra you can add: a record deck that plays your own music from a USB memory stick. The stick stays plugged into the Portal, and Phoenix keeps it awake so the music doesn't stop.</p>
+<ol>
+<li>In Phoenix Setup, click <b>Extras</b>, tick <b>Jukebox</b> and click <b>Save</b>. You can also turn it on from <b>Settings</b>, then <b>Jukebox</b>, in Phoenix.</li>
+<li>Copy your music onto the stick on your computer, in any folders you like. MP3, M4A, FLAC, OGG and WAV files all work. WMA files and songs rented from a streaming service don't.</li>
+<li>Unplug the cable from the Portal, as the stick uses the same socket. Plug the stick in. A wide USB stick needs a small <b>USB-C to USB adapter</b>.</li>
+<li>When the Portal asks, tick <b>Use by default</b> and tap <b>OK</b>. The first look through your music takes a few minutes if there's a lot of it.</li>
+</ol>
+<p>The stick must be FAT32 or exFAT, as nearly all new ones are. If it's NTFS, Phoenix tells you, and you'd need to format it as exFAT, which wipes it. Phoenix only reads the stick and never changes anything on it.</p>
+
+<h2 id="food">Recipes and calories</h2>
+<p>Two more extras, which share a <b>Food</b> button. Turn on either or both with <b>Extras</b> in Phoenix Setup, or in Phoenix under <b>Settings</b>, then <b>Recipes and calories</b>.</p>
+<h3>Recipes</h3>
+<p>Type what you fancy and pick a recipe website. When you find one you like, open it and tap <b>Save recipe</b> at the bottom of the screen. Phoenix keeps just the recipe, and you can tick off the steps as you cook. Most big recipe sites work. If one doesn't, the button stays faint.</p>
+<p>For a bigger search, Spoonacular gives out free keys for personal use. Tap <b>Spoonacular</b> in Recipes for the steps.</p>
+<h3>Calorie counter</h3>
+<p>A food diary for each person in the house. Add foods by searching, from a list of everyday ones, or by scanning the barcode. The first time you scan, the Portal asks to use the camera. If you'd rather not, type the barcode number instead. Scanning needs good light.</p>
+<p>The diary stays on the Portal and isn't backed up, so removing Phoenix deletes it. The targets are estimates for adults, not medical advice.</p>
+
+<h2 id="arcade">The Arcade</h2>
+<p>A neon arcade for your own arcade game files. <b>It comes with no games.</b> They're played by RetroArch, a separate free program that Phoenix Setup fetches from its makers.</p>
+<figure><img src="pictures/arcade.jpg" alt="The Arcade, with a list of games beside a cabinet"><figcaption>Shown with made-up games.</figcaption></figure>
+<ol>
+<li>In Phoenix Setup, click <b>Arcade</b>, then <b>Put RetroArch on</b>. It's about 180 MB. RetroArch opens on the Portal for a moment while it's set up.</li>
+<li>Drag your game files onto the Phoenix Setup window, or click <b>Arcade</b>, then <b>Add games</b>. They're .zip files: don't unzip or rename them, as the emulator goes by the name.</li>
+<li>On the Portal, open <b>Arcade</b> and tap <b>Open RetroArch</b>. Choose <b>Main Menu</b>, <b>Online Updater</b>, <b>Core Downloader</b>, then <b>Arcade (MAME 2003-Plus)</b>. This is the emulator, and it's only needed once.</li>
+<li>Go back to the Arcade, pick a game and press <b>Play</b>.</li>
+</ol>
+<p>Only use game files you have the right to. We can't help you find any. The owners of a few older games allow them to be used free at home, and the makers of MAME keep those at <a href="https://www.mamedev.org/roms/">mamedev.org/roms</a>.</p>
+<h3>Leaving a game</h3>
+<p>Press Start and Select together on the controller (the next part has what they're called on yours), then choose <b>Close Content</b> or <b>Quit</b>. Without a controller, tap the RetroArch sign among the buttons on the screen.</p>
+<h3>Upright and wide games</h3>
+<p>Some games were made for an upright screen. On a Portal that turns, the Arcade asks you to stand it up first. On one that doesn't, open the Arcade's menu and set <b>Screen</b> to <b>Held upright</b> or <b>Held wide</b>.</p>
+<h3>If a game won't start</h3>
+<p>The files usually don't match the emulator, which needs copies made for MAME 2003-Plus. Some need the other emulator, so download <b>Arcade (FinalBurn Neo)</b> from the same list in RetroArch too. If you come straight back from a game, the Arcade offers to try the other one, and remembers it. You can also change it in the Arcade's menu, under <b>Emulator for this game</b>. Neo Geo games also need <b>neogeo.zip</b> added.</p>
+<h3>Sounds</h3>
+<p>The tunes and sound effects are our own. Change or switch them off in the Arcade's menu.</p>
+
+<h2 id="pads">Controllers</h2>
+<p>You can play with buttons on the screen, but a Bluetooth controller is far better. Put it in pairing mode, then on the Portal open the Arcade's menu, <b>Controllers</b>, <b>Open Bluetooth</b>, and tap its name. After that, just turn it on.</p>
+<table>
+<tr><th>Controller</th><th>How to pair it</th><th>To leave a game</th></tr>
+<tr><td>Xbox</td><td>Turn it on, then hold the small button on the top edge until the light flashes quickly</td><td>View and Menu</td></tr>
+<tr><td>PlayStation 4</td><td>With it off, hold PS and Share until the light flashes</td><td>Share and Options</td></tr>
+<tr><td>PlayStation 5</td><td>With it off, hold PS and Create until the light flashes</td><td>Create and Options</td></tr>
+<tr><td>8BitDo</td><td>Use its Android mode. On many that's the D setting, or holding B and Start to turn it on. Then hold the pair button for three seconds</td><td>Select and Start</td></tr>
+<tr><td>Others</td><td>Use Android or D mode if it has one. Check its booklet</td><td>Select and Start</td></tr>
+</table>
+<h3>Which ones work</h3>
+<p>It depends on the Portal's Android version, which Phoenix Setup shows at the top when the Portal is connected.</p>
+<ul>
+<li><b>Android 10</b> (such as the 10-inch Portal): the widest choice. An Xbox one is what we've used.</li>
+<li><b>Android 9</b> (the first Portal+): newer Xbox ones, including the Series X and S kind, often won't connect. We had one that didn't. Android 9 has built-in support for the older Xbox One S one and the PlayStation 4 one, so those are the better choice. An 8BitDo in its Android mode is worth a try too.</li>
+</ul>
+<h3>Buttons doing the wrong thing</h3>
+<p><b>In the Arcade's list:</b> open its menu, <b>Controllers</b>, <b>Set up buttons</b>, and press each one it asks for. <b>In a game:</b> in RetroArch choose <b>Settings</b>, <b>Input</b>, <b>Port 1 Controls</b>, <b>Set All Controls</b>.</p>
+
+<h2 id="usb">Cable and connection problems</h2>
+<table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td>No Portal found</td><td>Check that <b>ADB Enabled</b> is still on. It turns itself off every time the Portal restarts or loses power. Then try another cable, and another USB socket on the computer.</td></tr>
+<tr><td>It asks you to tap Allow, but there's nothing on the Portal</td><td>Wake the Portal and go to its home screen, as the question can be hidden behind something. If it still isn't there, turn <b>ADB Enabled</b> off and on again.</td></tr>
+<tr><td>Not answering</td><td>Unplug the cable, wait five seconds and plug it back in. Close any other program that talks to Android devices, such as Android Studio.</td></tr>
+<tr><td>Still nothing</td><td>Restart both, turn <b>ADB Enabled</b> on again, and try once more.</td></tr>
+</tbody></table>
+
+<h2 id="undo">Go back</h2>
+<ul>
+<li><b>To the old home screen:</b> click <b>Put the old home back</b> in Phoenix Setup. Or on the Portal, open Phoenix, <b>Settings</b>, then <b>Home screen on or off</b>. That way only works if nothing was turned off with Speed up. Phoenix tells you if so.</li>
+<li><b>To remove Phoenix:</b> click <b>Remove Phoenix</b> in Phoenix Setup. It puts the old home screen back first.</li>
+</ul>
+<p>Phoenix Setup puts any Facebook apps back first, to be safe. It then checks the old home screen has really appeared. If it hasn't, Phoenix stays, so you're never left with a blank screen.</p>
+<p><b>Always use Phoenix Setup to go back.</b> Don't remove Phoenix any other way while Facebook apps are off.</p>
+<h3>If the screen ever stays black after a restart</h3>
+<p>The Portal is most likely fine underneath. Connect it and open Phoenix Setup first. If it can't be found, a reset with the buttons brings it back, but wipes everything on it and needs a Facebook sign-in afterwards:</p>
+<ol><li>Unplug the power and every other cable.</li><li>Hold both volume buttons and plug the power back in.</li><li>Keep holding through the 10-second countdown, until it says it's erasing.</li></ol>
+<p>That's for the 10-inch Portal and the Mini. Other models use different buttons: see Meta's help pages. Don't reset a Portal that's working.</p>
+</main></body></html>

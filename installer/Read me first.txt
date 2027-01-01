@@ -1,0 +1,12 @@
+PHOENIX
+A free home screen for Meta Portal devices. Not connected with, or approved by, Meta.
+
+1. Unzip everything in this folder first. It won't work from inside the zip.
+2. Open Guide.html and follow "Put Phoenix on".
+3. Open Phoenix Setup.
+
+Use it at your own risk.
+
+Free to use at home. Please share the link, not copies of these files:
+github.com/KHamPhoenix/phoenix
+The licence is in LICENSE.txt, and parts made by other people are in THIRD-PARTY.txt.
