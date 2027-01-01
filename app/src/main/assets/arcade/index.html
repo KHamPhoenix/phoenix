@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arcade</title><link rel="stylesheet" href="arcade.css"></head>
+<body>
+<div class="theme on" id="th-sunset"><div id="sky"></div><div id="stars"></div><div id="sun"></div><div class="floor" style="--g:rgba(255,46,151,.85)"></div></div>
+<div class="theme" id="th-city"><canvas class="art"></canvas><div class="floor" style="--g:rgba(33,243,255,.85)"></div></div>
+<div class="theme" id="th-peaks"><canvas class="art"></canvas><div class="floor" style="--g:rgba(178,102,255,.9)"></div></div>
+<div class="theme" id="th-space"><canvas class="art"></canvas><div class="floor" style="--g:rgba(255,138,61,.8)"></div></div>
+<div class="theme" id="th-aurora"><canvas class="art"></canvas><div class="floor" style="--g:rgba(95,224,138,.85)"></div></div>
+<canvas id="fx"></canvas><div id="veil"></div>
+<div id="top"><div id="logo"><span class="chrome">PHOENIX</span><span class="script">Arcade</span></div><span id="pad"></span><span id="clock"></span></div>
+<div id="tabs"></div>
+<div id="drum"></div>
+<div id="stage"></div>
+<div id="empty"></div>
+<div id="hints"></div>
+<div id="menu"><div id="menuBox"></div></div>
+<div id="guide"><div id="guideBox"></div></div>
+<div id="launch"><div id="launchTurn"></div><small id="launchTitle"></small><b id="launchName"></b><span id="launchNote"></span><div id="launchBtns"></div></div>
+<div id="toast"></div>
+<script>
+var $ = function (id) { return document.getElementById(id); }, N = window.Native || null, away = false;
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem("arc." + k)); return v === null ? d : v; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem("arc." + k, JSON.stringify(v)); } catch (e) {} }
+function toast(t) { var el = $("toast"); el.textContent = t; el.className = "on"; clearTimeout(toast.t); toast.t = setTimeout(function () { el.className = ""; }, 2600); }
+function unit() { return Math.min(innerWidth, innerHeight) / 800; }
+function footH() { return 64 * unit(); }
+function shape() { document.body.className = innerHeight > innerWidth ? "portrait" : ""; document.documentElement.style.setProperty("--u", unit() + "px"); document.documentElement.style.setProperty("--s", unit()); }
+shape(); window.addEventListener("resize", shape);
+</script>
+<script src="scenes.js"></script><script src="battle.js"></script><script src="tunes.js"></script><script src="sound.js"></script><script src="pads.js"></script><script src="arcade.js"></script>
+</body></html>
