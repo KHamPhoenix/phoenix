@@ -61,6 +61,10 @@ Please share the link to this page, not copies of the files, so that people get 
 
 Parts made by other people are listed in [THIRD-PARTY.txt](THIRD-PARTY.txt). Much of Phoenix was written with the help of AI.
 
+## Say thanks
+
+Phoenix is free, and nothing in it is held back. If you like it, you can [buy KHam a coffee](https://ko-fi.com/khamphoenix).
+
 ## For the curious
 
 The screens are web pages in `app/src/main/assets`: open `index.html` in Chrome to look round without a Portal. The Android side is in `app/src/main/java`. Phoenix Setup is in `installer/`.
