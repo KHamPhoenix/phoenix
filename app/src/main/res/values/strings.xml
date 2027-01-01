@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">Phoenix</string><string name="closer_about">Closes each app you opened from Phoenix once you have left it, so nothing is left running to slow the Portal down. It only looks at Android\'s own page for that app while it does so, and nothing is kept or sent.</string></resources>
