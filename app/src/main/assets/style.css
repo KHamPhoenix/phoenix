@@ -48,7 +48,7 @@ h1{font-size:34px;font-weight:600;padding-right:150px;min-height:48px}.x{positio
 .whole main{grid-template-columns:400px minmax(0,440px)}.whole .panel,.whole #calendar,.whole .pill{background:rgba(9,15,28,.62)}.whole .screen .pill{background:#1B2029}
 .whole #date{color:#fff}.whole #clock,.whole #date{text-shadow:0 1px 3px rgba(4,10,24,.9),0 0 14px rgba(4,10,24,.75)}.whole .panel,.whole #tiles b{text-shadow:0 1px 6px rgba(4,10,24,.7)}.whole #weather .day span,.whole #calNote,.whole .when,.whole .what small,.whole #bar span{color:#E4EAF4}.whole .today .when{color:#FFD07A}
 .whole #greeting{font-size:25px}.whole .event{gap:12px}.whole .when{width:108px;white-space:nowrap}.whole .tag{width:14px;height:14px;padding:0;border-radius:7px;font-size:0;flex:none}
-.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.scenes button{background:#1B2029;border-radius:18px;padding:12px;display:grid;gap:10px}.scenes img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}.scenes .pinned{box-shadow:inset 0 0 0 3px #F5B544}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.scenes button{background:#1B2029;border-radius:18px;padding:12px;display:grid;gap:10px}.scenes img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}.scenes .pinned{box-shadow:inset 0 0 0 3px #F5B544}
 
 #sbScene{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .7s}#sbTune{position:absolute;width:2px;height:2px;border:0;opacity:0;pointer-events:none}
 #standby.scene>canvas{display:none}#standby.scene #sbText{left:3vw;top:3.5vh;bottom:auto}#standby.scene #sbClock{font-size:12vh}#standby.scene #sbDate{font-size:3vh}
